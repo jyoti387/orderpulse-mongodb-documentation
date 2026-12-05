@@ -37,4 +37,64 @@ Each customer document contains the following fields:
 | `name` | String | Customer name |
 | `email` | String | Customer email address |
 | `city` | String | Customer city |
-| `membership
+| `membership` | String | Customer membership category |
+| `is_active` | Boolean | Indicates whether the customer account is active |
+
+## 4. Sample Customer Document
+
+The following example illustrates the customer document structure:
+
+```javascript
+{
+  customer_id: 101,
+  name: "Sample Customer",
+  email: "customer101@example.com",
+  city: "Ghaziabad",
+  membership: "Gold",
+  is_active: true
+}
+```
+
+MongoDB automatically generates the `_id` field when a document is inserted without one.
+
+## 5. Understanding the `_id` Field
+
+Every MongoDB document in a collection has a unique `_id` field.
+
+MongoDB generates an ObjectId by default when an `_id` value is not explicitly supplied.
+
+The `_id` field serves as the document's primary identifier within the collection.
+
+The `customer_id` field is a separate application-level identifier used by the OrderPulse application.
+
+## 6. MongoDB vs SQL Data Structure
+
+MongoDB and relational databases organize data differently.
+
+| Concept | MongoDB | SQL |
+|---|---|---|
+| Database | Database | Database |
+| Table | Collection | Table |
+| Row | Document | Row |
+| Column | Field | Column |
+| Primary identifier | `_id` | Primary key |
+
+MongoDB stores records as BSON documents, while relational databases organize records into tables with a defined column structure.
+
+## 7. Design Considerations
+
+The OrderPulse customer model uses the following design principles:
+
+- Each customer is represented by an individual document.
+- Each document contains customer-related attributes.
+- MongoDB's `_id` field provides a unique document identifier.
+- The `customer_id` field provides a separate business identifier.
+- Boolean values represent customer account status.
+
+## 8. Scope and Limitations
+
+This is an initial customer data model created for a fictional e-commerce portfolio project.
+
+Additional fields and collections may be introduced as the application evolves.
+
+The sample document is illustrative. Actual implementation details should be verified against the current database.
